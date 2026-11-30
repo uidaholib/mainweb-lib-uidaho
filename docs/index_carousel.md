@@ -12,6 +12,7 @@ Guidelines:
 
 ```
 image-src,image-alt,title,paragraph,link,link-text
+https://www.lib.uidaho.edu/media/carousel/libraryfall-sm.jpg,campus scene featuring library tower and trees with fall color leaves,Fall Recess,"Happy Thanksgiving! Please check our opening hours during the break.",/about/hours.html#reduced-hours-and-closures,Reduced Hours
 https://www.lib.uidaho.edu/media/carousel/library_tower_sun_sm.jpg,library tower with sun setting behind,New Hours,"The Library has new hours for Fall 2026, open 7am - midnight Monday to Thursday. Check our hours page for full details and closures.",https://www.lib.uidaho.edu/about/hours.html,Hours
 https://objects.lib.uidaho.edu/campus/small/campus00302_sm.jpg,"people setting at desks studying in historic image of library",Happy Summer!,"The Library's summer hours are in effect from May 17 - August 24. If you're not at the beach, stop by, we'd love to see you!",https://www.lib.uidaho.edu/about/hours.html,Hours
 https://objects.lib.uidaho.edu/plcphotos/small/plcphotos758_sm.jpg,person viewing a research display,Explore U of I Research,"An AI-powered search tool for finding University of Idaho researchers and expertise using natural-language questions.",https://universo.uidaho.edu,Explore
