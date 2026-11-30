@@ -1,0 +1,77 @@
+{% comment %}
+
+    Include to add a list of upcoming events from LibCal. 
+    LibCal's default widget does NOT work, it over rides the body font. 
+    This include fetches the LibCal widget and extracts the actually useful info to create our own version. 
+
+    The LibCal widget code is here: https://libcal.uidaho.edu/widgets/3c13c4ee0e79
+
+    This include gets the <ul> out of the response directly, ignoring the style tag and headers.
+
+{% endcomment %}
+<div id="libcal-event-list" aria-live="polite">
+    <p class="text-muted">Loading events&hellip;</p>
+</div>
+<script>
+    (async function () {
+        const container = document.getElementById("libcal-event-list");
+        const widgetUrl = "https://libcal.uidaho.edu/widget/events/upcoming?public_id=3c13c4ee0e79";
+        const fallback = () => {
+            container.innerHTML = "";
+            const p = document.createElement("p");
+            const a = document.createElement("a");
+            a.href = "https://libcal.uidaho.edu/calendar/workshops/";
+            a.textContent = "View upcoming events";
+            p.appendChild(a);
+            container.appendChild(p);
+        };
+        try {
+            const response = await fetch(widgetUrl, { credentials: "omit", referrerPolicy: "no-referrer" });
+            if (!response.ok) {
+                throw new Error(`Response status: ${response.status}`);
+            }
+            // Parse into an inert document (scripts/styles never run) and rebuild only the
+            // pieces we need with textContent, so remote markup is never injected into the page.
+            const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+            const items = doc.querySelectorAll("ul > li");
+            if (!items.length) {
+                throw new Error("No events found");
+            }
+            const ul = document.createElement("ul");
+            ul.className = "list-unstyled";
+            items.forEach(item => {
+                const link = item.querySelector("a");
+                if (!link) return;
+                let url;
+                try {
+                    url = new URL(link.getAttribute("href"), widgetUrl);
+                } catch (e) {
+                    return;
+                }
+                if (url.protocol !== "https:" || url.hostname !== "libcal.uidaho.edu") return;
+                const li = document.createElement("li");
+                li.className = "mb-3";
+                const a = document.createElement("a");
+                a.href = url.href;
+                a.textContent = link.textContent.trim();
+                li.appendChild(a);
+                const date = item.querySelector(".s-lc-ea-date");
+                if (date) {
+                    li.appendChild(document.createElement("br"));
+                    const small = document.createElement("small");
+                    small.textContent = date.textContent.trim();
+                    li.appendChild(small);
+                }
+                ul.appendChild(li);
+            });
+            if (!ul.children.length) {
+                throw new Error("No valid events");
+            }
+            container.innerHTML = "";
+            container.appendChild(ul);
+        } catch (error) {
+            console.log(error.message);
+            fallback();
+        }
+    })();
+</script>
