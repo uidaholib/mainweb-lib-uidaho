@@ -131,10 +131,8 @@ hours:
             times: 12:00pm - 6:00pm
           - days: December 21 - 23
             times: 8:00am - 6:00pm
-          - days: December 24 - January 1
+          - days: December 24 - January 3
             times: Closed
-          - days: January 2 - 3
-            times: 12:00pm - 6:00pm
           - days: January 4 - 8
             times: 8:00am - 6:00pm
           - days: January 9 - 12
