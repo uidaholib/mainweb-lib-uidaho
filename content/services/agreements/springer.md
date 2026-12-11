@@ -1,5 +1,5 @@
 ---
-title: Springer/Nature Read and Publish Agreement
+title: Springer Nature Read and Publish Agreement
 section: Services
 permalink: /services/agreements/springer.html
 layout: page
@@ -12,6 +12,8 @@ page_nav:
 ---
 
 In January 2024, the U of I Library, as a member of Lyrasis, entered into a [Read and Publish agreement with Springer/Nature](https://www.springernature.com/gp/open-research/oa-agreements/lyrasis).
+
+**Please note: Due to the agreement cap, no articles submitted between December 16, 2026 at 2:30 p.m. PST and January 1, 2027 will be eligible for an APC waiver.  We recommend waiting until January 1st if you would like to have this agreement cover your APC costs.**
 
 ## Benefits for U of I affiliates:
 

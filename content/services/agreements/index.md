@@ -28,7 +28,7 @@ Transformative publishing agreements are contracts negotiated by libraries and p
 - [IOP Science/Institute of Physics]({{ 'services/agreements/institute_of_physics.html' | relative_url }})
 - [MDPI Institutional Open Access Program]({{ '/services/agreements/mdpi.html' | relative_url }})
 - [Royal Society (OA Membership)]({{ '/services/agreements/royal-society.html' | relative_url }})
-- [Springer/Nature (Read and Publish Agreement)]({{ '/services/agreements/springer.html' | relative_url }})
+- [Springer Nature (Read and Publish Agreement)]({{ '/services/agreements/springer.html' | relative_url }})
 - [Wiley (Open Access Read and Publish Agreement)]({{ '/services/agreements/wiley.html' | relative_url }})
 
 ## Transformative Publishing Agreements FAQ
